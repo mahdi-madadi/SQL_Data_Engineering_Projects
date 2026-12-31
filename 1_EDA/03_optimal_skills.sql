@@ -8,7 +8,7 @@ Question: What are the most optimal skills for data engineers—balancing both d
 */
 
 
-WITH top_demanded_skills As (
+WITH optimal_skills As (
     SELECT 
         sd.skills,
         ROUND(MEDIAN(jpf.salary_year_avg), 0) AS median_salary,
@@ -27,11 +27,10 @@ WITH top_demanded_skills As (
         jpf.job_work_from_home = TRUE
     GROUP BY
         sd.skills
-    HAVING skills_demand > 100
 )
 SELECT *
 FROM 
-    top_demanded_skills
+    optimal_skills
 ORDER BY 
-    median_salary DESC
+    skills_demand DESC, median_salary DESC
 LIMIT 25;
