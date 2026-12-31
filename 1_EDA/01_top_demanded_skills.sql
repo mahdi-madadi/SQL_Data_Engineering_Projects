@@ -7,7 +7,7 @@
         providing insights into the most valuable skills for data engineers seeking remote work
 */
 
--- Quering with basic sql
+-- Quering using simple sql
 SELECT 
     jpf.job_title_short,
     sd.skills,
@@ -23,6 +23,33 @@ WHERE
     AND jpf.job_location = 'Anywhere'
 GROUP BY 
     jpf.job_title_short, sd.skills
+ORDER BY 
+    skills_demand DESC
+LIMIT 10;
+
+-- Using CTEs
+WITH top_demanded_skills As (
+    SELECT 
+        sd.skills,
+        COUNT(jpf.*) AS skills_demand
+    FROM
+        skills_dim AS sd
+    INNER JOIN 
+        skills_job_dim AS sjd
+            ON sd.skill_id = sjd.skill_id
+    INNER JOIN 
+        job_postings_fact AS jpf
+            ON sjd.job_id = jpf.job_id
+    WHERE 
+        jpf.job_title_short = 'Data Engineer'
+        AND
+        jpf.job_work_from_home = TRUE
+    GROUP BY
+        sd.skills
+)
+SELECT *
+FROM 
+    top_demanded_skills
 ORDER BY 
     skills_demand DESC
 LIMIT 10;
