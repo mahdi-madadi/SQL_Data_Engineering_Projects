@@ -7,7 +7,7 @@
         how common those skills are, providing a more complete picture for skill development priorities
 */
 
-WITH top_demanded_skills As (
+WITH top_paying_skills As (
     SELECT 
         sd.skills,
         ROUND(MEDIAN(jpf.salary_year_avg), 0) AS median_salary,
@@ -30,7 +30,7 @@ WITH top_demanded_skills As (
 )
 SELECT *
 FROM 
-    top_demanded_skills
+    top_paying_skills
 ORDER BY 
     median_salary DESC
 LIMIT 25;
